@@ -5,18 +5,13 @@ from transformers import AutoTokenizer
 
 st.set_page_config(page_title="LLM Tokenizer Evaluator", layout="wide")
 
-CUSTOM_TOKENIZER_ID = "your-hf-username/tokenizer-agnews"
+CUSTOM_TOKENIZER_ID = "TahiraAbbas/tokenizer-agnews"
 
 
 @st.cache_resource
 def load_all_tokenizers():
-    try:
-        custom_tok = AutoTokenizer.from_pretrained(CUSTOM_TOKENIZER_ID)
-    except Exception:
-        custom_tok = AutoTokenizer.from_pretrained("./tokenizer-agnews")
-
     return {
-        "Custom GPT-2 (8k)": custom_tok,
+        "Custom GPT-2 (8k)": AutoTokenizer.from_pretrained(CUSTOM_TOKENIZER_ID),
         "BERT-base (WordPiece)": AutoTokenizer.from_pretrained(
             "bert-base-uncased"
         ),
